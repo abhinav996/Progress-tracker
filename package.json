@@ -1,0 +1,19 @@
+{
+  "name": "progress-tracker",
+  "version": "1.0.0",
+  "description": "Plan-based progress tracker with login, tasks, due dates and on-time tracking",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "dev": "node --disable-warning=ExperimentalWarning --watch server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test test/api.test.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.7",
+    "express": "^4.21.0"
+  }
+}
