@@ -34,7 +34,8 @@ Use `npm run dev` to auto-restart on file changes. The SQLite database (`data.db
 |------------|-------------|-------------------------------------------------|
 | `PORT`     | `3000`      | HTTP port                                       |
 | `DB_PATH`  | `./data.db` | SQLite file location                            |
-| `NODE_ENV` | –           | Set to `production` to mark the cookie `Secure` (needs HTTPS) |
+| `NODE_ENV` | –           | Set to `production` to mark the cookie `Secure` (needs HTTPS) and trust one proxy (Render, nginx) |
+| `COOKIE_SECURE` | –      | `false` lets login work over plain `http://`, for example on an EC2 IP address before HTTPS is set up |
 
 ## Tests
 

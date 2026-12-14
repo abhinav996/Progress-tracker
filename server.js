@@ -10,6 +10,11 @@ const PORT = process.env.PORT || 3000;
 const SESSION_DAYS = 7;
 const COOKIE = 'sid';
 const STATUSES = ['not_started', 'in_progress', 'completed'];
+// Secure cookies are only sent over HTTPS. Default: on in production.
+// Set COOKIE_SECURE=false when serving plain http (e.g. an EC2 IP before HTTPS is set up).
+const SECURE_COOKIE = process.env.COOKIE_SECURE
+  ? process.env.COOKIE_SECURE === 'true'
+  : process.env.NODE_ENV === 'production';
 
 // Hosts like Render sit behind a proxy: trust it so req.ip is the visitor's real address
 // (used by the login rate limiter) instead of the proxy's.
@@ -45,7 +50,7 @@ function createSession(res, userId) {
   res.cookie(COOKIE, token, {
     httpOnly: true,
     sameSite: 'lax',
-    secure: process.env.NODE_ENV === 'production',
+    secure: SECURE_COOKIE,
     maxAge: SESSION_DAYS * 864e5,
   });
 }
